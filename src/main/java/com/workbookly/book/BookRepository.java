@@ -24,4 +24,8 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("DELETE FROM Book b WHERE b.id = :bookId")
     void deleteByIdDirect(@Param("bookId") UUID bookId);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("DELETE FROM Book b WHERE b.owner.id = :ownerId")
+    void deleteByOwnerIdDirect(@Param("ownerId") UUID ownerId);
 }
