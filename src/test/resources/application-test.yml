@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:workbookly_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: app
+  flyway:
+    enabled: true
+    default-schema: app
+    schemas:
+      - app
+    create-schemas: true
+
+logging:
+  structured:
+    format:
+      console:
+
+app:
+  security:
+    cookie-secure: false
+    totp-encryption-key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+    signed-url-secret: test-signed-url-secret-at-least-32-bytes-long
+    cron-token: test-cron-token
+  admin:
+    username: admin
+    password: AdminPassword123!
+  storage:
+    root-dir: ${java.io.tmpdir}/workbookly-test-storage
+    backups-dir: ${java.io.tmpdir}/workbookly-test-backups
+    demo-book-dir: ${java.io.tmpdir}/workbookly-test-demo-absent

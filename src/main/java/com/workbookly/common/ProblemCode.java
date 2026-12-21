@@ -1,0 +1,15 @@
+package com.workbookly.common;
+
+public enum ProblemCode {
+    INVALID_CREDENTIALS,
+    ACCOUNT_LOCKED,
+    TOO_MANY_REQUESTS,
+    INVALID_CODE,
+    UNAUTHENTICATED,
+    FORBIDDEN,
+    NOT_FOUND,
+    VALIDATION,
+    USERNAME_TAKEN,
+    NOT_CHECKED,
+    VERSION_CONFLICT
+}
