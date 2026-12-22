@@ -2,9 +2,11 @@ package com.workbookly.book.dto;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.util.Locale;
 
+@Schema(name = "FieldType", enumAsRef = true)
 public enum FieldType {
     TEXT("text"),
     CHOICE("choice"),
