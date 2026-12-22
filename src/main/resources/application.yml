@@ -1,6 +1,9 @@
 server:
   port: ${PORT:8080}
   shutdown: graceful
+  tomcat:
+    # The default of 50 is too low for a workbook with recordings.
+    max-part-count: 500
 
 spring:
   application:

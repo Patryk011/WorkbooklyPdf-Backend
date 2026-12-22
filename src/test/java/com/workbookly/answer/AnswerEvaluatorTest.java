@@ -37,7 +37,11 @@ class AnswerEvaluatorTest {
             "'''s sleeping', 'is sleeping', true",
             "'''d never seen', 'had never seen', true",
             "'Tom is car', 'Tom''s car', false",
-            "'Tom’s car', 'Tom''s car', true"
+            "'Tom’s car', 'Tom''s car', true",
+            "'So, what will you bring?', 'So, what will you bring?', true",
+            "'so what will you bring', 'So, what will you bring?', true",
+            "'1, 2', '1, 2', true",
+            "'7,000', '7,000', true"
     })
     @DisplayName("Should normalize whitespace, typography, punctuation, and English contractions")
     void shouldNormalizeAndMatchContractions(String userValue, String expected, boolean shouldMatch) {
