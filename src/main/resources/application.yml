@@ -1,0 +1,77 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: workbookly-backend
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 500MB
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/workbookly}
+    username: ${DB_USER:workbookly}
+    password: ${DB_PASSWORD:workbookly}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+      minimum-idle: 1
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: app
+        default_batch_fetch_size: 25
+  flyway:
+    enabled: true
+    default-schema: app
+    schemas:
+      - app
+    create-schemas: true
+
+logging:
+  structured:
+    format:
+      console: logstash
+  level:
+    root: INFO
+    com.workbookly: INFO
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${SWAGGER_UI_ENABLED:false}
+
+app:
+  security:
+    cookie-name: ${APP_SESSION_COOKIE_NAME:WB_SESSION}
+    cookie-secure: ${APP_COOKIE_SECURE:false}
+    session-ttl-days: ${APP_SESSION_TTL_DAYS:7}
+    totp-encryption-key: ${APP_TOTP_ENCRYPTION_KEY:}
+    signed-url-secret: ${APP_SIGNED_URL_SECRET:}
+    totp-issuer: ${APP_TOTP_ISSUER:Workbookly}
+    max-failed-attempts: 5
+    lockout-minutes: 15
+    rate-limit-per-minute: 30
+    cron-token: ${APP_CRON_TOKEN:}
+  admin:
+    username: ${APP_ADMIN_USERNAME:}
+    password: ${APP_ADMIN_PASSWORD:}
+    password-hash: ${APP_ADMIN_PASSWORD_HASH:}
+  storage:
+    root-dir: ${APP_STORAGE_DIR:./books}
+    backups-dir: ${APP_BACKUPS_DIR:./backups}
+    demo-book-dir: ${APP_DEMO_BOOK_DIR:../frontend/demo/everyday-english}
+    pdf-url-ttl-seconds: 60
+    media-url-ttl-seconds: 7200
