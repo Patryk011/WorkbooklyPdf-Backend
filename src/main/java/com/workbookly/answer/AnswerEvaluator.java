@@ -22,7 +22,7 @@ public class AnswerEvaluator {
     private static final Pattern CURLY_QUOTES = Pattern.compile("[\\u201C\\u201D\\u201E\\u00AB\\u00BB]");
     private static final Pattern TYPOGRAPHIC_DASHES = Pattern.compile("[\\u2013\\u2014\\u2212]");
     private static final Pattern WHITESPACE = Pattern.compile("\\s+");
-    private static final Pattern TRAILING_PUNCTUATION = Pattern.compile("[.!?;:,]+$");
+    private static final Pattern WORD_END_PUNCTUATION = Pattern.compile("[.!?;:,]+(?=\\s|$)");
     private static final Pattern OPTIONAL_PARENS = Pattern.compile("\\(([^()]+)\\)");
     private static final Pattern CAN_NOT = Pattern.compile("(?i)\\bcan\\s+not\\b");
 
@@ -131,7 +131,7 @@ public class AnswerEvaluator {
         if (text.length() >= 2 && text.startsWith("\"") && text.endsWith("\"")) {
             text = text.substring(1, text.length() - 1).trim();
         }
-        text = TRAILING_PUNCTUATION.matcher(text).replaceAll("").trim();
+        text = WORD_END_PUNCTUATION.matcher(text).replaceAll("").trim();
         text = WHITESPACE.matcher(text).replaceAll(" ");
         if (!caseSensitive) {
             text = text.toLowerCase(Locale.ROOT);

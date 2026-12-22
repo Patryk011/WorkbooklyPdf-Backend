@@ -29,6 +29,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -119,6 +120,21 @@ class AuthIntegrationTest {
 
         mockMvc.perform(get("/api/me").cookie(sessionCookie))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("Should keep the CSRF token on signed-in requests, so parallel writes do not fail")
+    void shouldKeepCsrfTokenWhenSignedIn() throws Exception {
+        Cookie xsrf = fetchCsrfCookie();
+        MvcResult loginResult = mockMvc.perform(post("/api/auth/demo")
+                        .cookie(xsrf)
+                        .header("X-XSRF-TOKEN", xsrf.getValue()))
+                .andExpect(status().isNoContent())
+                .andReturn();
+
+        mockMvc.perform(get("/api/me").cookie(extractCookie(loginResult, "WB_SESSION"), xsrf))
+                .andExpect(status().isOk())
+                .andExpect(cookie().doesNotExist("XSRF-TOKEN"));
     }
 
     @Test
