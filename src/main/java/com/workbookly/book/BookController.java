@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -52,10 +53,11 @@ public class BookController {
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @Operation(operationId = "createBook")
+    @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<BookSummary> createBook(
             @AuthenticationPrincipal AuthenticatedUser currentUser,
-            @RequestPart(value = "config", required = false) MultipartFile config,
-            @RequestPart(value = "files", required = false) List<MultipartFile> files
+            @RequestPart("config") MultipartFile config,
+            @RequestPart("files") List<MultipartFile> files
     ) {
         BookSummary created = bookService.createBook(currentUser, config, files);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
@@ -63,6 +65,7 @@ public class BookController {
 
     @DeleteMapping("/{bookId}")
     @Operation(operationId = "deleteBook")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> deleteBook(
             @AuthenticationPrincipal AuthenticatedUser currentUser,
             @PathVariable UUID bookId
@@ -120,6 +123,7 @@ public class BookController {
 
     @PutMapping("/{bookId}/position")
     @Operation(operationId = "saveBookPosition")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> saveBookPosition(
             @AuthenticationPrincipal AuthenticatedUser currentUser,
             @PathVariable UUID bookId,

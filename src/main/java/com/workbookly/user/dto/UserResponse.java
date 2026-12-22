@@ -1,5 +1,6 @@
 package com.workbookly.user.dto;
 
+import org.jspecify.annotations.Nullable;
 import com.workbookly.user.AppUser;
 import com.workbookly.user.Role;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -13,8 +14,8 @@ public record UserResponse(
         String username,
         Role role,
         boolean totpEnabled,
-        Instant lastLoginAt,
-        Instant lockedUntil
+        @Nullable Instant lastLoginAt,
+        @Nullable Instant lockedUntil
 ) {
     public static UserResponse from(AppUser user) {
         return new UserResponse(
