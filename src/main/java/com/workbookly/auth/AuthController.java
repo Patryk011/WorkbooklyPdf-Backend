@@ -9,12 +9,14 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.InetAddress;
@@ -51,6 +53,7 @@ public class AuthController {
 
     @PostMapping("/totp")
     @Operation(operationId = "verifyTotp")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> verifyTotp(
             @Valid @RequestBody VerifyTotpRequest request,
             @AuthenticationPrincipal AuthenticatedUser pendingUser,
@@ -64,6 +67,7 @@ public class AuthController {
 
     @PostMapping("/demo")
     @Operation(operationId = "loginDemo")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> loginDemo(HttpServletRequest httpRequest) {
         ResponseCookie cookie = authService.loginDemo(extractSessionCookie(httpRequest));
         return ResponseEntity.noContent()
@@ -73,6 +77,7 @@ public class AuthController {
 
     @PostMapping("/logout")
     @Operation(operationId = "logout")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> logout(HttpServletRequest httpRequest) {
         ResponseCookie cookie = authService.logout(extractSessionCookie(httpRequest));
         return ResponseEntity.noContent()

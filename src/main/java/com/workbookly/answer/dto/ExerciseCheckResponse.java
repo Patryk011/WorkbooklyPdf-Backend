@@ -1,5 +1,6 @@
 package com.workbookly.answer.dto;
 
+import org.jspecify.annotations.Nullable;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.time.Instant;
@@ -11,7 +12,7 @@ public record ExerciseCheckResponse(
         int score,
         int maxScore,
         Instant checkedAt,
-        CheckScoreDto previous,
+        @Nullable CheckScoreDto previous,
         List<AnswerDto> results
 ) {
 }

@@ -407,8 +407,12 @@ class BookIntegrationTest {
         MockMultipartFile configPart = new MockMultipartFile(
                 "config", "config.json", MediaType.APPLICATION_JSON_VALUE, SAMPLE_CONFIG_JSON.getBytes(StandardCharsets.UTF_8)
         );
+        MockMultipartFile pdfPart = new MockMultipartFile(
+                "files", "unit-01.pdf", MediaType.APPLICATION_PDF_VALUE, "%PDF-1.4".getBytes(StandardCharsets.UTF_8)
+        );
         mockMvc.perform(multipart("/api/books")
                         .file(configPart)
+                        .file(pdfPart)
                         .cookie(demoSession, xsrf)
                         .header("X-XSRF-TOKEN", xsrf.getValue()))
                 .andExpect(status().isForbidden())

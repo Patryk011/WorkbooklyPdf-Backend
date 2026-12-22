@@ -1,5 +1,6 @@
 package com.workbookly.answer.dto;
 
+import org.jspecify.annotations.Nullable;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.util.List;
@@ -8,6 +9,6 @@ import java.util.List;
 public record FieldExplanationResponse(
         String fieldId,
         List<String> answers,
-        String explanation
+        @Nullable String explanation
 ) {
 }
