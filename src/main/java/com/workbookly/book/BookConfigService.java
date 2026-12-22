@@ -17,7 +17,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -103,6 +106,7 @@ public class BookConfigService {
         }
         BookConfig newConfig = request.config();
         configValidator.validate(newConfig);
+        syncUnitAndMediaMetadata(book, newConfig);
 
         int nextVersion = book.getActiveConfigVersion() + 1;
         Instant now = Instant.now(clock);
@@ -121,6 +125,38 @@ public class BookConfigService {
                 .log("Book config version saved");
 
         return new ConfigVersionDto(saved.getVersion(), saved.getCreatedAt());
+    }
+
+    private void syncUnitAndMediaMetadata(Book book, BookConfig newConfig) {
+        Map<Integer, BookUnit> existingUnits = new HashMap<>();
+        for (BookUnit unit : unitRepository.findByBookIdOrderByNumberAsc(book.getId())) {
+            existingUnits.put(unit.getNumber(), unit);
+        }
+        if (newConfig.units().size() != existingUnits.size()) {
+            throw ApiException.validation("Edited config cannot add or remove unit PDFs without re-uploading the book");
+        }
+        for (var configUnit : newConfig.units()) {
+            BookUnit storedUnit = existingUnits.get(configUnit.number());
+            if (storedUnit == null) {
+                throw ApiException.validation("No uploaded PDF exists for unit number: " + configUnit.number());
+            }
+            storedUnit.updateMetadata(configUnit.title(), configUnit.pageFrom(), configUnit.pageTo());
+        }
+
+        Map<String, BookMedia> existingMedia = new HashMap<>();
+        for (BookMedia media : mediaRepository.findByBookIdOrderByMediaKeyAsc(book.getId())) {
+            existingMedia.put(media.getMediaKey(), media);
+        }
+        for (var configMedia : newConfig.media()) {
+            BookMedia storedMedia = existingMedia.get(configMedia.id());
+            if (storedMedia == null) {
+                throw ApiException.validation("No uploaded media file exists for media id: " + configMedia.id());
+            }
+            storedMedia.updateMetadata(
+                    MediaKind.valueOf(configMedia.type().toUpperCase(Locale.ROOT)),
+                    configMedia.label()
+            );
+        }
     }
 
     private BookConfigResponse buildResponse(Book book, int version, BookConfig config) {

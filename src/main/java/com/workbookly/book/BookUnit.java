@@ -104,6 +104,12 @@ public class BookUnit {
         return sha256;
     }
 
+    public void updateMetadata(String title, int pageFrom, int pageTo) {
+        this.title = Objects.requireNonNull(title);
+        this.pageFrom = pageFrom;
+        this.pageTo = pageTo;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {

@@ -189,6 +189,23 @@ public class AuthService {
     }
 
     @Transactional
+    public boolean resetDemoDataIfDue() {
+        Optional<AppUser> maybeDemo = userRepository.findFirstByRole(Role.DEMO);
+        if (maybeDemo.isEmpty()) {
+            return false;
+        }
+        AppUser demoUser = maybeDemo.get();
+        Instant now = Instant.now(clock);
+        if (demoUser.getDemoResetAt() != null
+                && Duration.between(demoUser.getDemoResetAt(), now).compareTo(DEMO_RESET_INTERVAL) >= 0) {
+            resetDemoData(demoUser, now);
+            userRepository.save(demoUser);
+            return true;
+        }
+        return false;
+    }
+
+    @Transactional
     public ResponseCookie logout(String currentSessionToken) {
         return sessionService.invalidateSession(currentSessionToken);
     }

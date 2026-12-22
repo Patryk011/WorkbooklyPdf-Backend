@@ -98,6 +98,11 @@ public class BookMedia {
         return durationSec;
     }
 
+    public void updateMetadata(MediaKind type, String label) {
+        this.type = Objects.requireNonNull(type);
+        this.label = Objects.requireNonNull(label);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
