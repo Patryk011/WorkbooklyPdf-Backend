@@ -18,6 +18,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.context.WebApplicationContext;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -104,6 +105,9 @@ class BookIntegrationTest {
     private DemoBookSeeder demoBookSeeder;
 
     @Autowired
+    private BookRepository bookRepository;
+
+    @Autowired
     private BookUnitRepository unitRepository;
 
     @Autowired
@@ -111,6 +115,9 @@ class BookIntegrationTest {
 
     @Autowired
     private JsonMapper jsonMapper;
+
+    @Autowired
+    private TransactionTemplate transactionTemplate;
 
     private MockMvc mockMvc;
     private Cookie xsrf;
@@ -343,6 +350,10 @@ class BookIntegrationTest {
         Files.writeString(demoDir.resolve("unit-03.pdf"), "%PDF-1.4 u3", StandardCharsets.UTF_8);
         Files.writeString(demoDir.resolve("audio-1-02.mp3"), "ID3 audio", StandardCharsets.UTF_8);
         Files.writeString(demoDir.resolve("video-3-1.mp4"), "MP4 video", StandardCharsets.UTF_8);
+
+        transactionTemplate.executeWithoutResult(
+                status -> bookRepository.deleteByOwnerIdDirect(userService.ensureDemoUser().getId())
+        );
 
         assertThat(demoBookSeeder.seedFromDirectoryIfPresent(demoDir)).isTrue();
         assertThat(demoBookSeeder.seedFromDirectoryIfPresent(demoDir)).isFalse();
