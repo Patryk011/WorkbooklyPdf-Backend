@@ -25,6 +25,7 @@ class SignedUrlServiceTest {
                 "WB_SESSION",
                 false,
                 7,
+                true,
                 "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
                 "unit-test-signed-url-secret-32-bytes-minimum",
                 "Workbookly",

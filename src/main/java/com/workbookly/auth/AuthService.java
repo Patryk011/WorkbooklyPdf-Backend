@@ -113,7 +113,7 @@ public class AuthService {
             }
             throw ApiException.unauthorized(ProblemCode.INVALID_CREDENTIALS, "Invalid username or password");
         }
-        if (user.isTotpEnabled()) {
+        if (properties.totpRequired() && user.isTotpEnabled()) {
             ResponseCookie cookie = sessionService.createSession(user, false, currentSessionToken);
             log.atInfo().addKeyValue("userId", user.getId()).log("Password verified, awaiting TOTP");
             return new LoginOutcome(true, cookie);

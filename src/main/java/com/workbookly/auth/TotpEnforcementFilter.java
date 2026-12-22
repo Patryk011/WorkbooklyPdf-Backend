@@ -32,7 +32,7 @@ public class TotpEnforcementFilter extends OncePerRequestFilter {
     ) throws ServletException, IOException {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth != null && auth.getPrincipal() instanceof AuthenticatedUser user) {
-            if (user.fullyAuthenticated() && user.isTotpSetupRequired() && !isAllowedWithoutTotp(request.getRequestURI())) {
+            if (user.fullyAuthenticated() && user.totpSetupRequired() && !isAllowedWithoutTotp(request.getRequestURI())) {
                 ProblemDetail problem = GlobalExceptionHandler.buildProblemDetail(
                         HttpStatus.FORBIDDEN,
                         ProblemCode.FORBIDDEN,

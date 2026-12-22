@@ -14,7 +14,7 @@ class TotpCryptoServiceTest {
     @DisplayName("Should encrypt and decrypt TOTP secret with random IV")
     void shouldEncryptAndDecryptWithRandomIv() {
         SecurityProperties props = new SecurityProperties(
-                "WB_SESSION", false, 7, TEST_KEY, "secret", "Workbookly", 5, 15, 30, "cron"
+                "WB_SESSION", false, 7, true, TEST_KEY, "secret", "Workbookly", 5, 15, 30, "cron"
         );
         TotpCryptoService crypto = new TotpCryptoService(props);
 

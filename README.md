@@ -7,7 +7,7 @@ Spring Boot backend for interactive English workbook exercises from PDF units, a
 - **Java**: 25 (LTS) (`eclipse-temurin:25-jdk` / `eclipse-temurin:25-jre` in Docker; auto-activated `local-jdk21` Maven profile when compiling on a JDK 21 host)
 - **Framework**: Spring Boot 4.1 (`spring-boot-starter-webmvc`, `data-jpa`, `security`, `validation`, `flyway`)
 - **Database**: PostgreSQL 17 (schema `app`, managed by Flyway `V1__initial_schema.sql`)
-- **Security**: Argon2id password hashing, PostgreSQL-backed sessions (`WB_SESSION`), `XSRF-TOKEN` / `X-XSRF-TOKEN` CSRF protection, RFC 6238 TOTP 2FA (AES-256-GCM encrypted secrets + 10 single-use recovery codes), mandatory 2FA enforcement for `ADMIN`, per-account lockout (`423 ACCOUNT_LOCKED`), IP rate limiting (`429 TOO_MANY_REQUESTS`), HMAC-SHA256 signed file URLs
+- **Security**: Argon2id password hashing, PostgreSQL-backed sessions (`WB_SESSION`), `XSRF-TOKEN` / `X-XSRF-TOKEN` CSRF protection, RFC 6238 TOTP 2FA (AES-256-GCM encrypted secrets + 10 single-use recovery codes), mandatory 2FA enforcement for `ADMIN` (off in the `local` profile), per-account lockout (`423 ACCOUNT_LOCKED`), IP rate limiting (`429 TOO_MANY_REQUESTS`), HMAC-SHA256 signed file URLs
 - **API Contract**: RFC 9457 `application/problem+json` errors and code-first OpenAPI 3.1 (`/v3/api-docs` + Swagger UI `/swagger-ui/index.html`), consumed by `@hey-api/openapi-ts` on the frontend
 
 ## Quick Start (Full Docker Stack)
@@ -67,6 +67,14 @@ mvn -o -llr test
 | `APP_STORAGE_DIR` | Local root directory for uploaded unit PDFs and media | `./books` |
 | `APP_BACKUPS_DIR` | Directory scanned for `*.dump` database backups | `./backups` |
 | `APP_DEMO_BOOK_DIR` | Directory containing `config.json` + assets for demo seeding | `../frontend/demo/everyday-english` |
+
+## Default User
+
+Besides the admin, the `local` profile creates a regular account without TOTP on startup: `patryk01` / `patryk01`
+(`app.default-user` in `application-local.yml`). Other profiles do not create it.
+
+The `local` profile also turns 2FA off (`app.security.totp-required: false`): the admin signs in with the password alone,
+even after enabling 2FA. Every other profile keeps it required.
 
 ## Background & Internal Maintenance
 
