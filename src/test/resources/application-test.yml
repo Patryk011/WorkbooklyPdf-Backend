@@ -35,3 +35,5 @@ app:
     root-dir: ${java.io.tmpdir}/workbookly-test-storage
     backups-dir: ${java.io.tmpdir}/workbookly-test-backups
     demo-book-dir: ${java.io.tmpdir}/workbookly-test-demo-absent
+  maintenance:
+    scheduling-enabled: false

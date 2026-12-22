@@ -209,6 +209,15 @@ class BookIntegrationTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("VERSION_CONFLICT"));
 
+        String unknownUnitConfigJson = updatedConfigJson.replace("\"number\":1", "\"number\":99");
+        mockMvc.perform(put("/api/books/" + bookId + "/config")
+                        .cookie(ownerSession, xsrf)
+                        .header("X-XSRF-TOKEN", xsrf.getValue())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"baseVersion\":2,\"config\":" + unknownUnitConfigJson + "}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION"));
+
         mockMvc.perform(get("/api/books/" + bookId + "/config/versions")
                         .cookie(ownerSession))
                 .andExpect(status().isOk())

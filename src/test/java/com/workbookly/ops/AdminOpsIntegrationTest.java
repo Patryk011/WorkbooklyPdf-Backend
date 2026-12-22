@@ -72,6 +72,9 @@ class AdminOpsIntegrationTest {
     private StorageProperties storageProperties;
 
     @Autowired
+    private ScheduledMaintenanceJob scheduledMaintenanceJob;
+
+    @Autowired
     private JsonMapper jsonMapper;
 
     @Autowired
@@ -251,6 +254,17 @@ class AdminOpsIntegrationTest {
         mockMvc.perform(post("/api/internal/demo/reset")
                         .header("Authorization", "Bearer test-cron-token"))
                 .andExpect(status().isNoContent());
+
+        String scheduledOrphanKey = "users/orphan/books/b2/units/scheduled-orphan.pdf";
+        fileStorage.store(scheduledOrphanKey, new ByteArrayInputStream("orphan2".getBytes(StandardCharsets.UTF_8)));
+        pendingDeletionRepository.save(new PendingFileDeletion(
+                UUID.randomUUID(), scheduledOrphanKey, "Temporary I/O failure", Instant.now(clock)
+        ));
+
+        scheduledMaintenanceJob.runPeriodicCleanup();
+
+        assertThat(fileStorage.exists(scheduledOrphanKey)).isFalse();
+        assertThat(pendingDeletionRepository.count()).isZero();
     }
 
     @Test
