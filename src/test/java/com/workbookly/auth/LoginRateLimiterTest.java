@@ -21,6 +21,7 @@ class LoginRateLimiterTest {
                 "WB_SESSION",
                 false,
                 7,
+                true,
                 "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
                 "test-signed-url-secret-at-least-32-bytes",
                 "Workbookly",

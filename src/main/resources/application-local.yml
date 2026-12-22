@@ -11,6 +11,7 @@ springdoc:
 app:
   security:
     cookie-secure: false
+    totp-required: false
     totp-encryption-key: ${APP_TOTP_ENCRYPTION_KEY:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
     signed-url-secret: ${APP_SIGNED_URL_SECRET:local-dev-signed-url-secret-change-in-prod-32bytes}
     cron-token: ${APP_CRON_TOKEN:local-dev-cron-token}

@@ -86,7 +86,12 @@ public class SessionService {
         if (Duration.between(session.getLastAccessedAt(), now).compareTo(REFRESH_THRESHOLD) > 0) {
             session.touch(now, now.plus(Duration.ofDays(properties.sessionTtlDays())));
         }
-        return Optional.of(AuthenticatedUser.from(session.getUser(), session.isFullyAuthenticated(), tokenHash));
+        return Optional.of(AuthenticatedUser.from(
+                session.getUser(),
+                properties.totpRequired(),
+                session.isFullyAuthenticated(),
+                tokenHash
+        ));
     }
 
     @Transactional

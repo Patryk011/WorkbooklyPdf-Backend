@@ -10,19 +10,22 @@ public record AuthenticatedUser(
         String username,
         Role role,
         boolean totpEnabled,
+        boolean totpSetupRequired,
         boolean fullyAuthenticated,
         String sessionIdHash
 ) {
-    public boolean isTotpSetupRequired() {
-        return role == Role.ADMIN && !totpEnabled;
-    }
-
-    public static AuthenticatedUser from(AppUser user, boolean fullyAuthenticated, String sessionIdHash) {
+    public static AuthenticatedUser from(
+            AppUser user,
+            boolean totpRequired,
+            boolean fullyAuthenticated,
+            String sessionIdHash
+    ) {
         return new AuthenticatedUser(
                 user.getId(),
                 user.getUsername(),
                 user.getRole(),
                 user.isTotpEnabled(),
+                totpRequired && user.isTotpSetupRequired(),
                 fullyAuthenticated,
                 sessionIdHash
         );

@@ -20,7 +20,7 @@ public record MeResponse(
                 user.username(),
                 user.role(),
                 user.totpEnabled(),
-                user.isTotpSetupRequired()
+                user.totpSetupRequired()
         );
     }
 }
