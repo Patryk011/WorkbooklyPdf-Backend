@@ -11,15 +11,22 @@ public class BootstrapAdminRunner implements ApplicationRunner {
 
     private final UserService userService;
     private final AdminProperties adminProperties;
+    private final DefaultUserProperties defaultUserProperties;
 
-    public BootstrapAdminRunner(UserService userService, AdminProperties adminProperties) {
+    public BootstrapAdminRunner(
+            UserService userService,
+            AdminProperties adminProperties,
+            DefaultUserProperties defaultUserProperties
+    ) {
         this.userService = userService;
         this.adminProperties = adminProperties;
+        this.defaultUserProperties = defaultUserProperties;
     }
 
     @Override
     public void run(ApplicationArguments args) {
         userService.ensureDemoUser();
         userService.bootstrapAdminIfConfigured(adminProperties);
+        userService.createDefaultUserIfConfigured(defaultUserProperties);
     }
 }

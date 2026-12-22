@@ -68,6 +68,11 @@ mvn -o -llr test
 | `APP_BACKUPS_DIR` | Directory scanned for `*.dump` database backups | `./backups` |
 | `APP_DEMO_BOOK_DIR` | Directory containing `config.json` + assets for demo seeding | `../frontend/demo/everyday-english` |
 
+## Default User
+
+Besides the admin, the `local` profile creates a regular account without TOTP on startup: `patryk01` / `patryk01`
+(`app.default-user` in `application-local.yml`). Other profiles do not create it.
+
 ## Background & Internal Maintenance
 
 Periodic cleanup runs automatically every 15 minutes (`ScheduledMaintenanceJob`) and can also be triggered via `X-Cron-Token`:

@@ -17,3 +17,7 @@ app:
   admin:
     username: ${APP_ADMIN_USERNAME:admin}
     password: ${APP_ADMIN_PASSWORD:AdminPass1234!}
+  # Local only: other profiles create no default user.
+  default-user:
+    username: patryk01
+    password: patryk01

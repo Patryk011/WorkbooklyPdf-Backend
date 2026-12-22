@@ -123,6 +123,25 @@ class AuthIntegrationTest {
     }
 
     @Test
+    @DisplayName("Should sign in the default user from the configuration without TOTP")
+    void shouldLoginDefaultUserWithoutTotp() throws Exception {
+        Cookie xsrf = fetchCsrfCookie();
+        MvcResult loginResult = mockMvc.perform(post("/api/auth/login")
+                        .cookie(xsrf)
+                        .header("X-XSRF-TOKEN", xsrf.getValue())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"default01\",\"password\":\"default01\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totpRequired").value(false))
+                .andReturn();
+
+        mockMvc.perform(get("/api/me").cookie(extractCookie(loginResult, "WB_SESSION")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.role").value("USER"))
+                .andExpect(jsonPath("$.totpSetupRequired").value(false));
+    }
+
+    @Test
     @DisplayName("Should keep the CSRF token on signed-in requests, so parallel writes do not fail")
     void shouldKeepCsrfTokenWhenSignedIn() throws Exception {
         Cookie xsrf = fetchCsrfCookie();

@@ -102,6 +102,16 @@ public class UserService {
         log.atInfo().addKeyValue("username", username).log("Initial admin user bootstrapped");
     }
 
+    @Transactional
+    public void createDefaultUserIfConfigured(DefaultUserProperties properties) {
+        if (properties.username() == null || properties.username().isBlank()
+                || properties.password() == null || properties.password().isBlank()
+                || userRepository.existsByUsername(properties.username())) {
+            return;
+        }
+        createUser(new CreateUserRequest(properties.username(), properties.password(), Role.USER));
+    }
+
     private String resolveAdminPasswordHash(AdminProperties properties) {
         if (properties.passwordHash() != null && !properties.passwordHash().isBlank()) {
             return properties.passwordHash().trim();
