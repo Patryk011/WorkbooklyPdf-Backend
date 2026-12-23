@@ -8,7 +8,7 @@ Spring Boot backend for interactive English workbook exercises from PDF units, a
 - **Framework**: Spring Boot 4.1 (`spring-boot-starter-webmvc`, `data-jpa`, `security`, `validation`, `flyway`)
 - **Database**: PostgreSQL 17 (schema `app`, managed by Flyway `V1__initial_schema.sql`)
 - **Security**: Argon2id password hashing, PostgreSQL-backed sessions (`WB_SESSION`), `XSRF-TOKEN` / `X-XSRF-TOKEN` CSRF protection, RFC 6238 TOTP 2FA (AES-256-GCM encrypted secrets + 10 single-use recovery codes), mandatory 2FA enforcement for `ADMIN` (off in the `local` profile), per-account lockout (`423 ACCOUNT_LOCKED`), IP rate limiting (`429 TOO_MANY_REQUESTS`), HMAC-SHA256 signed file URLs
-- **API Contract**: RFC 9457 `application/problem+json` errors and code-first OpenAPI 3.1 (`/v3/api-docs` + Swagger UI `/swagger-ui/index.html`), consumed by `@hey-api/openapi-ts` on the frontend
+- **API Contract**: RFC 9457 `application/problem+json` errors and code-first OpenAPI 3.1 (`/v3/api-docs` + Swagger UI `/swagger-ui/index.html`), consumed by `openapi-typescript` (`schema.d.ts`) on the frontend
 
 ## Quick Start (Full Docker Stack)
 
